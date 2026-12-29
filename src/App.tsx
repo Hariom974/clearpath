@@ -13,10 +13,10 @@ export default function App(){
  return <div className={contrast?'app contrast':'app'}>
  <header><a className="logo" href="#top">Clear<span>Path</span></a><nav><a href="#tool">Tool</a><a href="#library">Library</a><a href="#how">How it works</a></nav><button className="btn small" onClick={()=>document.getElementById('tool')?.scrollIntoView({behavior:'smooth'})}>Try it free</button></header>
  <main id="top">
- <section className="hero"><div><p className="eyebrow">Accessibility, in one click</p><h1>Make any page readable for <em>everyone.</em></h1>
- <p className="lead">Paste a notice, letter or form. ClearPath scores it, simplifies the language, reads it aloud, and reshapes it for low vision, dyslexia and tired eyes.</p>
+ <section className="hero"><div><p className="eyebrow">✦ Clarity Lens AI</p><h1>Hard text.<br/><em>Clear in one tap.</em></h1>
+ <p className="lead">Paste. Score. Simplify. Listen.</p><div className="pills"><span>1.3B people</span><span>60 samples</span><span>Private · in-browser</span></div>
  <div className="cta"><button className="btn" onClick={()=>document.getElementById('tool')?.scrollIntoView({behavior:'smooth'})}>Make text clear</button><button className="btn ghost" onClick={speak}>{speaking?'Stop reading':'Hear it read aloud'}</button></div>
- <p className="note">Working demo · sample documents clearly labelled · your text never leaves your browser</p></div>
+ <p className="note">Working demo · samples labelled</p></div>
  <div className="scorecard"><p>Readability score</p><strong>{audit.score}</strong><span>/ 100 · {audit.grade}</span><div className="bar"><i style={{width:audit.score+'%'}}/></div><small>{audit.words} words · {audit.sentences} sentences · avg {audit.avgSentence.toFixed(0)} words per sentence</small></div></section>
 
  <section id="tool" className="tool"><div className="panel">
@@ -37,17 +37,17 @@ export default function App(){
  {audit.wins.map(w=><p key={w} className="win">✓ {w}</p>)}
  {audit.issues.map(w=><p key={w} className="issue">! {w}</p>)}
  <h3>WCAG quick checks</h3><ul><li>✓ Text resizes to 200%+</li><li>✓ Contrast mode available</li><li>✓ Keyboard friendly controls</li><li>✓ Plain-language rewrite</li><li>✓ Read-aloud built in</li></ul>
- <p className="note">Built for the 1.3 billion people living with significant disability — and everyone reading on a phone in bright sun.</p></aside></section>
+ </aside></section>
 
- <section id="library"><div className="row"><div><p className="eyebrow">Sample library</p><h2>60 everyday documents, scored</h2></div>
+ <section id="library"><div className="row"><div><p className="eyebrow">Sample library</p><h2>60 documents. Scored.</h2></div>
  <input className="search" aria-label="Search sample library" placeholder="Search bus, clinic, Hindi…" value={query} onChange={e=>setQuery(e.target.value)}/></div>
- <p className="note">Sample data, clearly labelled. Save the ones your community uses most.</p>
+ 
  <div className="grid">{filtered.slice(0,show).map(x=><article key={x.id} className="card"><span>{x.tag} · {x.lang}</span><h3>{x.title}</h3><div className="bar"><i style={{width:x.score+'%'}}/></div><p>Score {x.score}/100</p>
  <button className="chip" onClick={()=>{setSaved(saved.includes(x.id)?saved.filter(s=>s!==x.id):[...saved,x.id]);say(saved.includes(x.id)?'Removed':'Saved to your list')}}>{saved.includes(x.id)?'Saved ✓':'Save'}</button></article>)}</div>
  {show<filtered.length&&<button className="btn ghost" onClick={()=>setShow(show+12)}>Load more</button>}</section>
 
  <section id="how" className="how"><p className="eyebrow">How it works</p><h2>Paste. Score. Simplify. Listen.</h2>
- <div className="grid">{[['1 · Paste','Any notice, letter, form or web text. Nothing is uploaded.'],['2 · Score','Sentence length, hard words and shouting caps become one honest score.'],['3 · Simplify','Bureaucratic words become plain words people actually use.'],['4 · Listen & reshape','Read-aloud, big text, contrast and spacing for every eye.']].map(([t,d])=><article key={t} className="card"><h3>{t}</h3><p>{d}</p></article>)}</div>
- <div className="benefits"><h2>Why it matters</h2><p>Cities, clinics, schools and banks send text millions cannot read. ClearPath turns that wall of words into something a grandmother, a new migrant, or a student with dyslexia can act on — in seconds, for free.</p></div></section>
+ <div className="grid">{[['1 · Paste','Nothing uploaded.'],['2 · Score','One honest number.'],['3 · Simplify','Plain words.'],['4 · Listen','Every eye, every ear.']].map(([t,d])=><article key={t} className="card"><h3>{t}</h3><p>{d}</p></article>)}</div>
+ <div className="benefits"><h2>Readable = reachable.</h2><p>Fewer missed appointments. Fewer unpaid bills. More independence.</p></div></section>
  </main><footer>ClearPath · Built by Hariom Kushwaha · AWS Amplify Your Ideas · Social Good</footer>
  {toast&&<div className="toast" role="status">{toast}</div>}</div>}
