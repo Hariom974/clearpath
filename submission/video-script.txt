@@ -1,0 +1,11 @@
+This is ClearPath, built for the AWS Amplify Your Ideas competition. A quick note first: this is a working demo, with sixty sample documents, clearly labelled.
+Here is the problem. Cities, clinics, schools and banks send notices millions of people cannot read: long sentences, bureaucratic words, and tiny text.
+ClearPath makes any page readable for everyone. Paste a notice, a letter, or a form, and it instantly scores how accessible that text really is.
+The audit gives one honest score out of one hundred, from sentence length, hard words, shouting capitals and text walls, with plain fixes anyone can follow.
+Then one click simplifies the language. Utilize assistance prior to becomes use help before. The meaning stays. The confusion goes.
+Reading modes reshape the page for real eyes: text up to thirty-four pixels, high contrast, and wide spacing for dyslexia and low vision.
+And if reading is hard today, ClearPath reads it aloud with built-in speech. No account, no upload. Your text never leaves your device.
+The sample library holds sixty everyday documents: bus, clinic, school and bank notices, each scored and searchable, so anyone can try it in seconds.
+Here is how it works: paste, score, simplify, reshape, then listen or share. Copy the clear text, or download the full audit report in one click.
+ClearPath is a fast React and TypeScript app, hosted on AWS Amplify, private by design, and free to run on the Amplify free tier.
+The benefits are simple: fewer missed appointments, fewer unpaid bills, and more independence for grandparents, new migrants, and students. ClearPath: make any page readable for everyone.

@@ -1,0 +1,16 @@
+import{chromium}from'playwright-core'
+const browser=await chromium.launch({executablePath:process.env.HOME+'/.cache/ms-playwright/chromium-1260/chrome-linux64/chrome',args:['--no-sandbox']})
+const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+await page.goto('http://127.0.0.1:4182/',{waitUntil:'networkidle'});let checks=0;const ok=(n,c)=>{checks++;console.log((c?'PASS ':'FAIL ')+n);if(!c)errors.push(n)}
+await page.screenshot({path:'screenshots/01-home.png'});ok('hero',await page.getByText(/readable for/).isVisible())
+await page.getByRole('button',{name:'Simplify language'}).click();ok('simplify',await page.getByText(/Plain language on/).isVisible())
+await page.getByRole('button',{name:/High contrast/}).click();ok('contrast',await page.locator('.app.contrast').isVisible())
+await page.screenshot({path:'screenshots/02-contrast.png'})
+await page.getByRole('button',{name:/High contrast/}).click()
+await page.getByLabel('Search sample library').fill('clinic');ok('search',(await page.locator('.card').count())>=1)
+await page.getByLabel('Search sample library').fill('')
+await page.getByRole('button',{name:'Load more'}).click();ok('load more',(await page.locator('.card').count())>=24)
+await page.locator('.card').first().getByRole('button',{name:'Save'}).click();ok('save',await page.getByText(/Saved to your list/).isVisible())
+await page.screenshot({path:'screenshots/03-library.png'})
+await page.setViewportSize({width:1280,height:720});await page.goto('http://127.0.0.1:4182/',{waitUntil:'networkidle'});await page.screenshot({path:'screenshots/thumbnail.png'})
+console.log(`CHECKS ${checks} ERRORS ${errors.length}`,errors);await browser.close();process.exit(errors.length?1:0)
